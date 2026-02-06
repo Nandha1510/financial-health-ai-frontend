@@ -1,18 +1,18 @@
 import axios from "axios";
 
 // Determine the API base URL
-let baseURL = import.meta.env.VITE_API_URL;
+// let baseURL = import.meta.env.VITE_API_URL;
 
 // If not set in env, determine dynamically based on current location
-if (!baseURL) {
-  const protocol = window.location.protocol; // http: or https:
-  const hostname = window.location.hostname; // localhost, 127.0.0.1, or domain
-  const port = 8000; // Backend always runs on port 8000
-  baseURL = `${protocol}//${hostname}:${port}`;
-}
+// if (!baseURL) {
+//   const protocol = window.location.protocol; // http: or https:
+//   const hostname = window.location.hostname; // localhost, 127.0.0.1, or domain
+//   const port = 8000; // Backend always runs on port 8000
+//   baseURL = `${protocol}//${hostname}:${port}`;
+// }
 
 const API = axios.create({
-  baseURL: baseURL,
+  baseURL: import.meta.env.VITE_API_URL,
 });
 
 // Attach JWT if exists
